@@ -11,6 +11,8 @@ import m0006 from './0006_work.sql';
 import m0007 from './0007_work_payments.sql';
 import m0008 from './0008_debt_transactions.sql';
 import m0009 from './0009_debt_currencies.sql';
+import m0010 from './0010_p2p_snapshots.sql';
+import m0011 from './0011_bets.sql';
 
   export default {
     journal,
@@ -24,6 +26,8 @@ m0005,
 m0006,
 m0007,
 m0008,
-m0009
+m0009,
+m0010,
+m0011
     }
   }

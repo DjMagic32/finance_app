@@ -268,6 +268,46 @@ export const projectAllocations = sqliteTable(
   ],
 );
 
+export const bets = sqliteTable(
+  'bets',
+  {
+    id: integer('id').primaryKey({ autoIncrement: true }),
+    captureId: text('capture_id').notNull(),
+    matchId: integer('match_id').notNull().default(0),
+    matchUtcDate: text('match_utc_date'),
+    league: text('league'),
+    homeTeam: text('home_team').notNull(),
+    awayTeam: text('away_team').notNull(),
+    market: text('market').notNull(),
+    selection: text('selection').notNull(),
+    odd: real('odd').notNull(),
+    confianza: text('confianza', { enum: ['alta', 'media', 'baja'] }).notNull(),
+    profile: text('profile', { enum: ['conservador', 'equilibrado', 'arriesgado'] }).notNull(),
+    status: text('status', { enum: ['pendiente', 'ganada', 'perdida', 'void'] }).notNull().default('pendiente'),
+    createdAt: text('created_at').notNull(),
+    resolvedAt: text('resolved_at'),
+  },
+  (t) => [index('idx_bets_status').on(t.status), index('idx_bets_match').on(t.matchId)],
+);
+
+export const p2pMarketSnapshots = sqliteTable(
+  'p2p_market_snapshots',
+  {
+    id: integer('id').primaryKey({ autoIncrement: true }),
+    side: text('side', { enum: ['BUY', 'SELL'] }).notNull(),
+    amountUsdt: real('amount_usdt').notNull(),
+    topSameSideJson: text('top_same_side_json').notNull(),
+    topOppositeSideJson: text('top_opposite_side_json').notNull(),
+    aggressivePrice: real('aggressive_price').notNull(),
+    conservativePrice: real('conservative_price').notNull(),
+    coverPrice: real('cover_price'),
+    aggressiveMarginPct: real('aggressive_margin_pct'),
+    conservativeMarginPct: real('conservative_margin_pct'),
+    capturedAt: text('captured_at').notNull(),
+  },
+  (t) => [index('idx_p2p_snap_captured').on(t.capturedAt)],
+);
+
 export type Category = typeof categories.$inferSelect;
 export type Transaction = typeof transactions.$inferSelect;
 export type Debt = typeof debts.$inferSelect;
@@ -282,3 +322,5 @@ export type ProjectColumn = typeof projectColumns.$inferSelect;
 export type ProjectCard = typeof projectCards.$inferSelect;
 export type ProjectSubtask = typeof projectSubtasks.$inferSelect;
 export type ProjectAllocation = typeof projectAllocations.$inferSelect;
+export type P2pMarketSnapshot = typeof p2pMarketSnapshots.$inferSelect;
+export type Bet = typeof bets.$inferSelect;

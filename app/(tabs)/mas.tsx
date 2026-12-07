@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { View } from 'react-native';
+import { ScrollView } from 'react-native';
 import { List } from 'react-native-paper';
 
 import { S } from '@/constants/strings';
@@ -8,7 +8,7 @@ import { AppColors } from '@/constants/theme';
 export default function MasScreen() {
   const router = useRouter();
   return (
-    <View style={{ flex: 1, backgroundColor: AppColors.fondo }}>
+    <ScrollView style={{ flex: 1, backgroundColor: AppColors.fondo }} contentContainerStyle={{ paddingBottom: 24 }}>
       <List.Item
         title="Trabajo y pagos"
         description="Empresas, empleados y semanas pendientes"
@@ -50,16 +50,34 @@ export default function MasScreen() {
         onPress={() => router.push('/mercantil' as never)}
       />
       <List.Item
+        title={S.mas.operarP2p}
+        description="Analiza el P2P de Binance y te sugiere precio"
+        left={(p) => <List.Icon {...p} icon="swap-horizontal" />}
+        onPress={() => router.push('/p2p' as never)}
+      />
+      <List.Item
         title="Conectar Binance"
         description="Ver tus balances y movimientos"
         left={(p) => <List.Icon {...p} icon="bitcoin" />}
         onPress={() => router.push('/binance' as never)}
       />
       <List.Item
+        title="Fútbol"
+        description="Partidos de las cuatro ligas"
+        left={(p) => <List.Icon {...p} icon="soccer" />}
+        onPress={() => router.push('/futbol' as never)}
+      />
+      <List.Item
+        title="Mis apuestas"
+        description="Revisa y marca ganadas, perdidas o anuladas"
+        left={(p) => <List.Icon {...p} icon="clipboard-check-outline" />}
+        onPress={() => router.push('/mis-apuestas' as never)}
+      />
+      <List.Item
         title={S.mas.ajustes}
         left={(p) => <List.Icon {...p} icon="cog" />}
         onPress={() => router.push('/ajustes')}
       />
-    </View>
+    </ScrollView>
   );
 }
